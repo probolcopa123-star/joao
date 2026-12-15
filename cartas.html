@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cartas Navide&ntilde;as - Tercero de Bachillerato</title>
+<title>Cartas Navideñas - Tercero de Bachillerato</title>
 <link rel="icon" type="image/jpeg" href="logo.jpeg">
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -66,6 +66,28 @@ header p {
 .coordinacion strong {
     color: #FFFFFF;
     font-size: 19px;
+}
+
+/* BOTÓN VOLVER AL INICIO */
+.boton-inicio {
+    display: block;
+    width: fit-content;
+    margin: 25px auto;
+    padding: 12px 24px;
+    background: #800020;
+    color: #FFFFFF;
+    border: 2px solid #D6B45B;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.boton-inicio:hover {
+    background: #D6B45B;
+    color: #000000;
+    transform: translateY(-3px);
 }
 
 .introduccion {
@@ -305,10 +327,10 @@ footer p {
 <body>
 
 <header>
-    <h1>CARTAS NAVIDE&Ntilde;AS</h1>
-    <p>UNIDAD EDUCATIVA FISCAL &ldquo;PROVINCIA DE BOL&Iacute;VAR&rdquo;</p>
+    <h1>CARTAS NAVIDEÑAS</h1>
+    <p>UNIDAD EDUCATIVA FISCAL "PROVINCIA DE BOLÍVAR"</p>
     <p>TERCERO DE BACHILLERATO</p>
-    <p>INFORM&Aacute;TICA</p>
+    <p>INFORMÁTICA</p>
     <p>MATUTINA</p>
 
     <div class="coordinacion">
@@ -317,21 +339,26 @@ footer p {
     </div>
 </header>
 
+<!-- BOTÓN PARA REGRESAR AL INDEX -->
+<a href="index.html" class="boton-inicio">
+    &#8592; VOLVER AL INICIO
+</a>
+
 <section class="introduccion">
     <h2>Una Navidad para compartir</h2>
     <p>
-        La Navidad es una &eacute;poca especial para expresar nuestros sentimientos,
+        La Navidad es una época especial para expresar nuestros sentimientos,
         agradecer y compartir con las personas que forman parte de nuestra comunidad
-        educativa. Mediante estas cartas queremos transmitir cari&ntilde;o,
+        educativa. Mediante estas cartas queremos transmitir cariño,
         gratitud y buenos deseos a nuestros docentes y colaboradores.
     </p>
-    <div class="etiqueta">UN GESTO DE AGRADECIMIENTO Y CARI&Ntilde;O</div>
+    <div class="etiqueta">UN GESTO DE AGRADECIMIENTO Y CARIÑO</div>
 </section>
 
 <section class="seccion">
     <div class="titulo-seccion">
-        <h2>TERCERO DE BACHILLERATO &ldquo;A&rdquo;</h2>
-        <p>INFORM&Aacute;TICA</p>
+        <h2>TERCERO DE BACHILLERATO "A"</h2>
+        <p>INFORMÁTICA</p>
     </div>
 
     <div class="galeria" id="galeriaA"></div>
@@ -341,8 +368,8 @@ footer p {
 
 <section class="seccion">
     <div class="titulo-seccion">
-        <h2>TERCERO DE BACHILLERATO &ldquo;B&rdquo;</h2>
-        <p>INFORM&Aacute;TICA</p>
+        <h2>TERCERO DE BACHILLERATO "B"</h2>
+        <p>INFORMÁTICA</p>
     </div>
 
     <div class="galeria" id="galeriaB"></div>
@@ -351,22 +378,22 @@ footer p {
 <section class="mensaje-final">
     <h2>Un detalle que expresa gratitud</h2>
     <p>
-        Cada carta representa un peque&ntilde;o gesto de agradecimiento y
-        reconocimiento hacia quienes nos acompa&ntilde;an en nuestra formaci&oacute;n.
-        Que esta Navidad est&eacute; llena de alegr&iacute;a, uni&oacute;n y momentos especiales.
+        Cada carta representa un pequeño gesto de agradecimiento y
+        reconocimiento hacia quienes nos acompañan en nuestra formación.
+        Que esta Navidad esté llena de alegría, unión y momentos especiales.
     </p>
 </section>
 
 <footer>
-    <h3>UNIDAD EDUCATIVA FISCAL &ldquo;PROVINCIA DE BOL&Iacute;VAR&rdquo;</h3>
-    <p>TERCERO DE BACHILLERATO &ldquo;A&rdquo; Y &ldquo;B&rdquo; INFORM&Aacute;TICA</p>
+    <h3>UNIDAD EDUCATIVA FISCAL "PROVINCIA DE BOLÍVAR"</h3>
+    <p>TERCERO DE BACHILLERATO "A" Y "B" INFORMÁTICA</p>
     <p>UNA ACTIVIDAD COORDINADA POR LA ING. XARLA FLORES.</p>
 </footer>
 
 <script>
 const destinatariosA = [
     {
-        docente:"Dra. M&oacute;nica Le&oacute;n Celi",
+        docente:"Dra. Mónica León Celi",
         cargo:"Rectora",
         estudiante:"CEPEDA SCARLETT",
         foto:"Cepeda.jpeg"
@@ -402,13 +429,13 @@ const destinatariosA = [
         foto:"Valencia.jpeg"
     },
     {
-        docente:"Guardia de la instituci&oacute;n",
+        docente:"Guardia de la institución",
         cargo:"Guardia",
         estudiante:"LEON HAZIEL",
         foto:"Leon.jpeg"
     },
     {
-        docente:"Guardia de la instituci&oacute;n",
+        docente:"Guardia de la institución",
         cargo:"Guardia",
         estudiante:"CEPEDA SCARLETT",
         foto:"Mujer.jpeg"
@@ -417,7 +444,7 @@ const destinatariosA = [
 
 const destinatariosB = [
     {
-        docente:"Mgtr. Javier Ch&aacute;vez",
+        docente:"Mgtr. Javier Chávez",
         cargo:"Inspector",
         estudiante:"CARRION MARCOS",
         foto:"Carrion.jpeg"
@@ -431,11 +458,11 @@ const destinatariosB = [
     {
         docente:"Mgtr. Viviana Barzallo",
         cargo:"Docente",
-        estudiante:"ORDO&Ntilde;EZ MADELEINE",
+        estudiante:"ORDOÑEZ MADELEINE",
         foto:"Ordonez.jpeg"
     },
     {
-        docente:"Lcda. &Aacute;ngela Cayambe",
+        docente:"Lcda. Ángela Cayambe",
         cargo:"Docente",
         estudiante:"VITERI MATHIUS",
         foto:"Viteri.jpeg"
@@ -454,7 +481,7 @@ const destinatariosB = [
         destacada:true
     },
     {
-        docente:"Mgtr. H&eacute;ctor Mart&iacute;nez",
+        docente:"Mgtr. Héctor Martínez",
         cargo:"Docente",
         estudiante:"YUGSI JONATHAN",
         foto:"Yugsi.jpeg"
@@ -474,7 +501,7 @@ const destinatariosB = [
     {
         docente:"Mgtr. Miguel Padilla",
         cargo:"Docente",
-        estudiante:"MARI&Ntilde;O AISHA",
+        estudiante:"MARIÑO AISHA",
         foto:"Marino.jpeg"
     },
     {
@@ -484,7 +511,7 @@ const destinatariosB = [
         foto:"Touriz.jpeg"
     },
     {
-        docente:"Mgtr. Solange Rend&oacute;n",
+        docente:"Mgtr. Solange Rendón",
         cargo:"Docente",
         estudiante:"TUMBACO VICTOR",
         foto:"Tumbaco_Solange.jpeg"
@@ -508,19 +535,19 @@ const destinatariosB = [
         foto:"Pinoargotti.jpeg"
     },
     {
-        docente:"Mgtr. Gabriela Sa&aacute;",
+        docente:"Mgtr. Gabriela Saá",
         cargo:"Docente",
         estudiante:"VELIZ ASHLY",
         foto:"Veliz.jpeg"
     },
     {
-        docente:"Mgtr. Kristell S&aacute;nchez",
+        docente:"Mgtr. Kristell Sánchez",
         cargo:"Docente",
         estudiante:"JIMENEZ MARIA",
         foto:"Jimenez.jpeg"
     },
     {
-        docente:"Ing. Jos&eacute; Luis Scotland",
+        docente:"Ing. José Luis Scotland",
         cargo:"Docente",
         estudiante:"ROMERO FRANSHEKA",
         foto:"Romero.jpeg"
@@ -532,7 +559,7 @@ const destinatariosB = [
         foto:"Lady.jpeg"
     },
     {
-        docente:"Lcdo. Manuel Villac&iacute;s",
+        docente:"Lcdo. Manuel Villacís",
         cargo:"Docente",
         estudiante:"BATALLAS JONATHAN",
         foto:"Batallas.jpeg"
@@ -556,7 +583,7 @@ const destinatariosB = [
         foto:"Muquinche_Emily.jpeg"
     },
     {
-        docente:"Guardia de la instituci&oacute;n",
+        docente:"Guardia de la institución",
         cargo:"Guardia",
         estudiante:"PLUAS LEONARDO",
         foto:"Pluas.jpeg"
@@ -574,7 +601,7 @@ function crearTarjetas(lista, contenedor) {
             : "tarjeta";
 
         tarjeta.innerHTML = `
-            <img src="${persona.foto}" alt="Fotograf&iacute;a de ${persona.estudiante}">
+            <img src="${persona.foto}" alt="Fotografía de ${persona.estudiante}">
             <h3>${persona.docente}</h3>
             <p class="cargo">${persona.cargo}</p>
             <p class="estudiante">${persona.estudiante}</p>
@@ -591,3 +618,4 @@ crearTarjetas(destinatariosB, "galeriaB");
 
 </body>
 </html>
+
