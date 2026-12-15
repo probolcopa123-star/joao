@@ -1,17 +1,23 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Lo aprendido en Diseño y Desarrollo Web</title>
 
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             font-family: Arial, sans-serif;
             background-color: #e8f0fe;
-            margin: 0;
-            padding: 0;
             text-align: center;
         }
 
@@ -34,6 +40,12 @@
             box-shadow: 0 4px 10px #999;
         }
 
+        h2 {
+            color: #174ea6;
+            margin-bottom: 15px;
+            margin-top: 15px;
+        }
+
         p {
             font-size: 18px;
             line-height: 1.7;
@@ -48,12 +60,72 @@
             border-radius: 12px;
         }
 
+        /* BOTÓN VOLVER */
+
+        .volver {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .volver a {
+            display: inline-block;
+            background: linear-gradient(135deg, #174ea6, #4285e8);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 5px 12px #0003;
+            transition: 0.3s;
+        }
+
+        .volver a:hover {
+            background-color: #0d3475;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 15px #0004;
+        }
+
         footer {
             background-color: #174ea6;
             color: white;
             padding: 15px;
             margin-top: 30px;
         }
+
+        footer p {
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* DISEÑO PARA CELULARES */
+
+        @media(max-width: 600px) {
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .contenido {
+                width: 94%;
+                padding: 20px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            video {
+                width: 100%;
+            }
+
+            .volver a {
+                font-size: 14px;
+                padding: 14px 22px;
+            }
+        }
+
     </style>
 </head>
 
@@ -87,14 +159,23 @@
             Tu navegador no puede reproducir este video.
         </video>
 
+        <!-- BOTÓN PARA VOLVER A INDEX.HTML -->
+
+        <div class="volver">
+            <a href="index.html">
+                ← VOLVER A LA PÁGINA PRINCIPAL
+            </a>
+        </div>
+
     </div>
 
     <footer>
-        <p style="color:white; text-align:center;">
+        <p>
             Página creada para la materia de Diseño y Desarrollo Web
         </p>
     </footer>
 
 </body>
 </html>
+
 
