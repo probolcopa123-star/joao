@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi experiencia en Desarrollo Web</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #1a1033 0%, #2d1b54 45%, #4a237a 100%);
+            color: #f5f2ff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* BARRA DE PROGRESO DE LECTURA */
+        #progreso {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, #ff7edb, #7cf7ff, #c084fc);
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+
+        /* BURBUJAS DE FONDO ANIMADAS */
+        .fondo-burbujas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .burbuja {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.35;
+            animation: flotar 14s infinite alternate ease-in-out;
+        }
+
+        .b1 {
+            width: 340px;
+            height: 340px;
+            background: #ff6ad5;
+            top: -80px;
+            left: -80px;
+        }
+
+        .b2 {
+            width: 400px;
+            height: 400px;
+            background: #6ee7ff;
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .b3 {
+            width: 260px;
+            height: 260px;
+            background: #a855f7;
+            top: 45%;
+            left: 55%;
+            animation-delay: -2s;
+        }
+
+        @keyframes flotar {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(45px, -35px) scale(1.15); }
+        }
+
+        /* NAVEGACIÓN */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background: rgba(26, 16, 51, 0.72);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 16px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            font-size: 20px;
+            background: linear-gradient(90deg, #ff8ae2, #7cf7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            color: white;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
+        }
+
+        nav a:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 8px 22px rgba(236, 72, 153, 0.55);
+        }
+
+        /* PORTADA */
+        header {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 95px 20px 70px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            color: #7cf7ff;
+            backdrop-filter: blur(8px);
+        }
+
+        header h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #ffffff, #f0abfc, #7cf7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #ddd6fe;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-explorar {
+            display: inline-block;
+            padding: 13px 28px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-explorar:hover {
+            background: white;
+            color: #2d1b54;
+            transform: translateY(-3px);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .contenedor {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 1080px;
+            margin: 10px auto 60px;
+        }
+
+        /* EFECTO REVEAL AL HACER SCROLL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TARJETAS DE SECCIÓN (GLASSMORPHISM) */
+        .seccion {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 40px;
+            margin-bottom: 32px;
+            border-radius: 28px;
+            box-shadow: 0 12px 40px rgba(10, 5, 25, 0.35);
+        }
+
+        .seccion h2 {
+            font-size: 28px;
+            margin-bottom: 18px;
+            color: #f5d0fe;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .seccion p {
+            font-size: 16.5px;
+            line-height: 1.85;
+            color: #e9e3ff;
+        }
+
+        /* GRID DE HERRAMIENTAS */
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 26px;
+        }
+
+        .tarjeta {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 26px;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tarjeta::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(124, 247, 255, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: rgba(124, 247, 255, 0.6);
+        }
+
+        .tarjeta:hover::before {
+            opacity: 1;
+        }
+
+        .tarjeta > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tarjeta .icono {
+            font-size: 36px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta h3 {
+            color: #7cf7ff;
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta p {
+            font-size: 15.5px;
+            line-height: 1.65;
+            color: #e2dbff;
+        }
+
+        .tarjeta .extra {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.25);
+            font-size: 14px;
+            color: #f9a8d4;
+        }
+
+        .tarjeta.activa .extra {
+            display: block;
+            animation: aparecer 0.35s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tip-clic {
+            margin-top: 18px;
+            font-size: 13.5px;
+            color: #c4b5fd;
+            text-align: center;
+        }
+
+        /* VIDEO INTERACTIVO */
+        .zona-video {
+            text-align: center;
+            background: rgba(15, 8, 34, 0.45);
+            padding: 32px 24px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            margin-top: 18px;
+        }
+
+        .video-contenedor {
+            position: relative;
+            display: inline-block;
+            width: 85%;
+            max-width: 560px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 3px solid rgba(168, 85, 247, 0.8);
+            box-shadow: 0 12px 35px rgba(168, 85, 247, 0.35);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+            margin-top: 18px;
+        }
+
+        .video-contenedor:hover {
+            transform: scale(1.03);
+            border-color: #7cf7ff;
+            box-shadow: 0 16px 45px rgba(124, 247, 255, 0.35);
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            cursor: pointer;
+            background: #000;
+        }
+
+        .estado-video {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(20, 12, 42, 0.78);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 600;
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .indicacion {
+            color: #7cf7ff;
+            font-weight: 600;
+            margin-top: 18px;
+            font-size: 15px;
+        }
+
+        /* REFLEXIÓN */
+        .experiencia {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2), rgba(236, 72, 153, 0.15));
+            border-left: 4px solid #7cf7ff;
+            padding: 26px 28px;
+            border-radius: 18px;
+            margin-top: 18px;
+        }
+
+        .experiencia h3 {
+            color: #f9a8d4;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+
+        /* MENSAJE FINAL */
+        .final {
+            text-align: center;
+            background: linear-gradient(135deg, #7c3aed, #db2777);
+            padding: 48px 28px;
+            border-radius: 28px;
+            margin-bottom: 35px;
+            box-shadow: 0 15px 40px rgba(219, 39, 119, 0.35);
+        }
+
+        .final h2 {
+            font-size: 30px;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .final p {
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 17px;
+            color: #fdf2f8;
+        }
+
+        /* BOTÓN REGRESAR */
+        .regresar {
+            text-align: center;
+            margin: 30px 0 50px;
+        }
+
+        .regresar a {
+            display: inline-block;
+            background: linear-gradient(135deg, #7cf7ff, #a855f7);
+            color: #1a1033;
+            padding: 15px 32px;
+            text-decoration: none;
+            border-radius: 999px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 8px 25px rgba(124, 247, 255, 0.3);
+        }
+
+        .regresar a:hover {
+            transform: scale(1.06) translateY(-3px);
+            box-shadow: 0 12px 30px rgba(124, 247, 255, 0.5);
+        }
+
+        /* FOOTER */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: rgba(15, 8, 34, 0.85);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            text-align: center;
+            padding: 32px 20px;
+            line-height: 1.9;
+            color: #c4b5fd;
+        }
+
+        footer h3 {
+            color: #f5d0fe;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .tarjetas {
+                grid-template-columns: 1fr;
+            }
+            .seccion {
+                padding: 26px 20px;
+            }
+            .video-contenedor {
+                width: 100%;
+            }
+            nav {
+                padding: 14px 5%;
+            }
+            nav h2 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progreso"></div>
+
+    <!-- FONDO ANIMADO -->
+    <div class="fondo-burbujas">
+        <div class="burbuja b1"></div>
+        <div class="burbuja b2"></div>
+        <div class="burbuja b3"></div>
+    </div>
+
+    <!-- MENÚ -->
+    <nav>
+        <h2>✦ Mi aprendizaje</h2>
+        <a href="index.html">⌂ Inicio</a>
+    </nav>
+
+    <!-- PORTADA -->
+    <header>
+        <div class="etiqueta">MI RECORRIDO DIGITAL</div>
+        <h1>Un mundo de creatividad web</h1>
+        <p>
+            Descubriendo nuevas ideas, creando proyectos interactivos
+            y aprendiendo a dar vida a la tecnología.
+        </p>
+        <a href="#aprendizaje" class="btn-explorar">Explorar mi experiencia ↓</a>
+    </header>
+
+    <main class="contenedor" id="aprendizaje">
+
+        <!-- PRESENTACIÓN -->
+        <section class="seccion reveal">
+            <h2>✨ Un poco sobre mi aprendizaje</h2>
+            <p>
+                A lo largo de esta materia tuve la oportunidad de conocer cómo se construyen los sitios web
+                y todo lo que podemos crear mediante la tecnología. Aprendí a combinar diferentes elementos,
+                organizar información y transformar ideas en páginas digitales. Cada actividad fue una
+                oportunidad para experimentar, descubrir nuevas herramientas y mejorar mis conocimientos.
+                Sin duda, ha sido una experiencia que me permitió explorar mi lado creativo y desarrollar
+                nuevas habilidades.
+            </p>
+        </section>
+
+        <!-- CONOCIMIENTOS -->
+        <section class="seccion reveal">
+            <h2>🚀 Herramientas que descubrí</h2>
+            <p>
+                Estos son algunos de los conocimientos que adquirí durante las actividades y proyectos
+                realizados en clase:
+            </p>
+
+            <div class="tarjetas">
+                <div class="tarjeta" onclick="toggleTarjeta(this)">
+                    <span class="icono">🧩</span>
+                    <h3>HTML</h3>
+                    <p>
+                        Conocí cómo construir una página desde cero, utilizando encabezados, textos, enlaces
+                        y diferentes etiquetas para organizar su contenido.
+                    </p>
+                    <div class="extra">
+                        💡 Es la estructura base de todo sitio web moderno.
+                    </div>
+                </div>
+
+                <div class="tarjeta" onclick="toggleTarjeta(this)">
+                    <span class="icono">🎨</span>
+                    <h3>Diseño con CSS</h3>
+                    <p>
+                        Descubrí cómo personalizar los sitios mediante colores, fondos, tamaños,
+                        animaciones y diferentes estilos visuales.
+                    </p>
+                    <div class="extra">
+                        💡 Permite crear diseños adaptables tanto para computadora como para celular.
+                    </div>
+                </div>
+
+                <div class="tarjeta" onclick="toggleTarjeta(this)">
+                    <span class="icono">📸</span>
+                    <h3>Contenido visual</h3>
+                    <p>
+                        Aprendí a integrar fotografías y otros recursos gráficos para complementar
+                        la información de una página.
+                    </p>
+                    <div class="extra">
+                        💡 Una buena imagen comunica ideas de forma inmediata y atractiva.
+                    </div>
+                </div>
+
+                <div class="tarjeta" onclick="toggleTarjeta(this)">
+                    <span class="icono">🎞️</span>
+                    <h3>Contenido multimedia</h3>
+                    <p>
+                        Aprendí a incorporar videos y otros elementos multimedia para conseguir
+                        experiencias más completas e interesantes.
+                    </p>
+                    <div class="extra">
+                        💡 Con JavaScript incluso podemos controlar su reproducción con el cursor.
+                    </div>
+                </div>
+            </div>
+
+            <p class="tip-clic">✨ Haz clic en cualquier tarjeta para ver un dato extra</p>
+        </section>
+
+        <!-- VIDEO -->
+        <section class="seccion reveal">
+            <h2>🎬 Mi proyecto audiovisual</h2>
+
+            <div class="zona-video">
+                <p>
+                    En este apartado comparto un video relacionado con mi experiencia y los conocimientos
+                    adquiridos durante las clases.
+                </p>
+
+                <div class="video-contenedor" id="cajaVideo">
+                    <span class="estado-video" id="estadoVideo">⏸ En pausa</span>
+
+                    <video id="miVideo" muted loop playsinline controls>
+                        <source src="cristinavv.mp4" type="video/mp4">
+                        Tu navegador no puede reproducir este video.
+                    </video>
+                </div>
+
+                <p class="indicacion">
+                    ✨ ¡Pasa el cursor sobre el video para reproducirlo automáticamente!
+                </p>
+            </div>
+        </section>
+
+        <!-- REFLEXIÓN -->
+        <section class="seccion reveal">
+            <h2>🌟 Lo que me llevo de esta materia</h2>
+            <div class="experiencia">
+                <h3>💡 Nuevos conocimientos, nuevas posibilidades</h3>
+                <p>
+                    Esta experiencia me enseñó que detrás de cada página existe creatividad, dedicación y
+                    muchas ideas. Ahora conozco mejor cómo funciona el diseño web y tengo más confianza
+                    para crear mis propios proyectos. También comprendí que siempre hay algo nuevo por
+                    aprender y diferentes maneras de mejorar lo que hacemos.
+                </p>
+            </div>
+        </section>
+
+        <!-- MENSAJE FINAL -->
+        <section class="final reveal">
+            <h2>💜 ¡Esto es solo el comienzo!</h2>
+            <p>
+                Cada proyecto representa una nueva oportunidad para aprender, imaginar y crear.
+                Me llevo conocimientos que podré utilizar en futuros desafíos tecnológicos.
+            </p>
+            <p style="font-size: 32px; margin-top: 18px;">✨ 💻 🌷</p>
+        </section>
+
+        <!-- REGRESAR -->
+        <div class="regresar reveal">
+            <a href="index.html">🏠 REGRESAR A LA PÁGINA PRINCIPAL</a>
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <h3>💜 DISEÑO Y DESARROLLO WEB</h3>
+        <p>Un proyecto creado con creatividad y aprendizaje.</p>
+        <p>Guayaquil - Ecuador 🇪🇨</p>
+    </footer>
+
+    <script>
+        // 1. Barra de progreso al hacer scroll
+        window.addEventListener("scroll", () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const porcentaje = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById("progreso").style.width = porcentaje + "%";
+        });
+
+        // 2. Animación al aparecer cada sección
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("visible");
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        // 3. Tarjetas expandibles al hacer clic
+        function toggleTarjeta(tarjeta) {
+            tarjeta.classList.toggle("activa");
+        }
+
+        // 4. Control del video cristinavv.mp4 al pasar el cursor
+        const video = document.getElementById("miVideo");
+        const cajaVideo = document.getElementById("cajaVideo");
+        const estadoVideo = document.getElementById("estadoVideo");
+
+        cajaVideo.addEventListener("mouseenter", () => {
+            video.play().catch(() => {
+                console.log("No se pudo iniciar la reproducción automática.");
+            });
+        });
+
+        cajaVideo.addEventListener("mouseleave", () => {
+            video.pause();
+        });
+
+        video.addEventListener("play", () => {
+            estadoVideo.textContent = "▶ Reproduciendo";
+        });
+
+        video.addEventListener("pause", () => {
+            estadoVideo.textContent = "⏸ En pausa";
+        });
+    </script>
+
+</body>
+</html>
