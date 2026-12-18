@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mi experiencia en Desarrollo Web</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f4f0ff;
+            color: #393052;
+        }
+
+        /* NAVEGACIÓN */
+
+        nav {
+            background: #ffffff;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px #d9d0ef;
+        }
+
+        nav h2 {
+            color: #7956c8;
+            font-size: 22px;
+        }
+
+        nav a {
+            background: #7956c8;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #5535a1;
+            transform: scale(1.05);
+        }
+
+        /* PORTADA */
+
+        header {
+            background: linear-gradient(135deg, #9d83e6, #6848b8);
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        header h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        header p {
+            font-size: 19px;
+            line-height: 1.7;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            background: #ffffff30;
+            padding: 10px 22px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        /* CONTENIDO */
+
+        .contenedor {
+            width: 88%;
+            max-width: 1100px;
+            margin: 45px auto;
+        }
+
+        .seccion {
+            background: white;
+            padding: 35px;
+            margin-bottom: 30px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px #dcd3f0;
+        }
+
+        .seccion h2 {
+            color: #7956c8;
+            font-size: 27px;
+            margin-bottom: 20px;
+        }
+
+        .seccion p {
+            font-size: 17px;
+            line-height: 1.9;
+            text-align: justify;
+        }
+
+        /* TARJETAS */
+
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 25px;
+        }
+
+        .tarjeta {
+            background: #f4f0ff;
+            border-radius: 20px;
+            padding: 28px;
+            border: 2px solid #e0d5ff;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-10px);
+            background: #e8dfff;
+            box-shadow: 0 10px 20px #c9b9ef;
+        }
+
+        .tarjeta span {
+            font-size: 38px;
+        }
+
+        .tarjeta h3 {
+            color: #7956c8;
+            margin: 15px 0;
+            font-size: 22px;
+        }
+
+        .tarjeta p {
+            font-size: 16px;
+            text-align: left;
+        }
+
+        /* EXPERIENCIA */
+
+        .experiencia {
+            background: linear-gradient(135deg, #eee7ff, #f9f6ff);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .experiencia h3 {
+            color: #7956c8;
+            margin-bottom: 12px;
+        }
+
+        /* VIDEO */
+
+        .zona-video {
+            text-align: center;
+            background: #f4f0ff;
+            padding: 30px;
+            border-radius: 22px;
+        }
+
+        .zona-video p {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .video-contenedor {
+            position: relative;
+            display: inline-block;
+            width: 75%;
+            max-width: 520px;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 5px solid #a58be9;
+            box-shadow: 0 8px 25px #c8b9e9;
+            transition: 0.4s;
+        }
+
+        .video-contenedor:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 30px #aa96dc;
+        }
+
+        video {
+            display: block;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .indicacion {
+            color: #7956c8;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* FRASE FINAL */
+
+        .final {
+            text-align: center;
+            background: linear-gradient(135deg, #7956c8, #a48be7);
+            color: white;
+            padding: 45px 25px;
+            border-radius: 25px;
+            margin-bottom: 35px;
+        }
+
+        .final h2 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .final p {
+            text-align: center;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* BOTÓN */
+
+        .regresar {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .regresar a {
+            display: inline-block;
+            background: #7956c8;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .regresar a:hover {
+            background: #5535a1;
+            transform: scale(1.08);
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background: #39285f;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            line-height: 2;
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+
+        @media (max-width: 700px) {
+
+            header h1 {
+                font-size: 28px;
+            }
+
+            .tarjetas {
+                grid-template-columns: 1fr;
+            }
+
+            .contenedor {
+                width: 93%;
+            }
+
+            .seccion {
+                padding: 23px;
+            }
+
+            .video-contenedor {
+                width: 100%;
+            }
+
+            nav {
+                padding: 18px 5%;
+            }
+
+            nav h2 {
+                font-size: 17px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENÚ -->
+
+    <nav>
+        <h2>✦ Mi aprendizaje</h2>
+
+        <a href="index.html">⌂ Inicio</a>
+    </nav>
+
+
+    <!-- PORTADA -->
+
+    <header>
+
+        <div class="etiqueta">
+            MI RECORRIDO DIGITAL
+        </div>
+
+        <h1>💜 UN MUNDO DE CREATIVIDAD WEB</h1>
+
+        <p>
+            Descubriendo nuevas ideas, creando proyectos
+            y aprendiendo a través de la tecnología.
+        </p>
+
+    </header>
+
+
+    <main class="contenedor">
+
+
+        <!-- PRESENTACIÓN -->
+
+        <section class="seccion">
+
+            <h2>✨ Un poco sobre mi aprendizaje</h2>
+
+            <p>
+                A lo largo de esta materia tuve la oportunidad de
+                conocer cómo se construyen los sitios web y todo lo
+                que podemos crear mediante la tecnología. Aprendí
+                a combinar diferentes elementos, organizar
+                información y transformar ideas en páginas
+                digitales. Cada actividad fue una oportunidad
+                para experimentar, descubrir nuevas herramientas
+                y mejorar mis conocimientos. Sin duda, ha sido
+                una experiencia que me permitió explorar mi lado
+                creativo y desarrollar nuevas habilidades.
+            </p>
+
+        </section>
+
+
+        <!-- CONOCIMIENTOS -->
+
+        <section class="seccion">
+
+            <h2>🚀 Herramientas que descubrí</h2>
+
+            <p>
+                Estos son algunos de los conocimientos que adquirí
+                durante las actividades y proyectos realizados
+                en clase:
+            </p>
+
+            <div class="tarjetas">
+
+                <div class="tarjeta">
+
+                    <span>🧩</span>
+
+                    <h3>HTML</h3>
+
+                    <p>
+                        Conocí cómo construir una página desde cero,
+                        utilizando encabezados, textos, enlaces
+                        y diferentes etiquetas para organizar
+                        su contenido.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <span>🎨</span>
+
+                    <h3>Diseño con CSS</h3>
+
+                    <p>
+                        Descubrí cómo personalizar los sitios
+                        mediante colores, fondos, tamaños,
+                        animaciones y diferentes estilos visuales.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <span>📸</span>
+
+                    <h3>Contenido visual</h3>
+
+                    <p>
+                        Aprendí a integrar fotografías y otros
+                        recursos gráficos para complementar
+                        la información de una página.
+                    </p>
+
+                </div>
+
+
+                <div class="tarjeta">
+
+                    <span>🎞️</span>
+
+                    <h3>Contenido multimedia</h3>
+
+                    <p>
+                        Aprendí a incorporar videos y otros
+                        elementos multimedia para conseguir
+                        experiencias más completas e interesantes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIDEO -->
+
+        <section class="seccion">
+
+            <h2>🎬 Mi proyecto audiovisual</h2>
+
+            <div class="zona-video">
+
+                <p>
+                    En este apartado comparto un video relacionado
+                    con mi experiencia y los conocimientos
+                    adquiridos durante las clases.
+                </p>
+
+                <div class="video-contenedor">
+
+                    <video id="miVideo"
+                           muted
+                           loop
+                           playsinline
+                           controls>
+
+                        <source src="jorgevv.mp4" type="video/mp4">
+
+                        Tu navegador no puede reproducir este video.
+
+                    </video>
+
+                </div>
+
+                <p class="indicacion">
+                    ✨ ¡Pasa el cursor sobre el video para reproducirlo!
+                    <br>
+                    Al retirar el cursor, el video se pausará.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- REFLEXIÓN -->
+
+        <section class="seccion">
+
+            <h2>🌟 Lo que me llevo de esta materia</h2>
+
+            <div class="experiencia">
+
+                <h3>💡 Nuevos conocimientos, nuevas posibilidades</h3>
+
+                <p>
+                    Esta experiencia me enseñó que detrás de cada
+                    página existe creatividad, dedicación y muchas
+                    ideas. Ahora conozco mejor cómo funciona el
+                    diseño web y tengo más confianza para crear
+                    mis propios proyectos. También comprendí
+                    que siempre hay algo nuevo por aprender
+                    y diferentes maneras de mejorar lo que hacemos.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MENSAJE FINAL -->
+
+        <section class="final">
+
+            <h2>💜 ¡Esto es solo el comienzo!</h2>
+
+            <p>
+                Cada proyecto representa una nueva oportunidad
+                para aprender, imaginar y crear.
+                Me llevo conocimientos que podré utilizar
+                en futuros desafíos tecnológicos.
+            </p>
+
+            <p style="font-size: 35px; margin-top: 20px;">
+                ✨ 💻 🌷
+            </p>
+
+        </section>
+
+
+        <!-- REGRESAR -->
+
+        <div class="regresar">
+
+            <a href="index.html">
+                🏠 REGRESAR A LA PÁGINA PRINCIPAL
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <h3>💜 DISEÑO Y DESARROLLO WEB</h3>
+
+        <p>Un proyecto creado con creatividad y aprendizaje.</p>
+
+        <p>Guayaquil - Ecuador 🇪🇨</p>
+
+    </footer>
+
+
+    <!-- REPRODUCCIÓN AL PASAR EL CURSOR -->
+
+    <script>
+
+        const video = document.getElementById("miVideo");
+
+        video.addEventListener("mouseenter", function() {
+            video.play().catch(function() {
+                console.log("No se pudo iniciar la reproducción.");
+            });
+        });
+
+        video.addEventListener("mouseleave", function() {
+            video.pause();
+        });
+
+    </script>
+
+</body>
+
+</html>
